@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kasey Nagle | Software Engineer</title>
+  <meta name="description" content="Kasey Nagle is a software engineer in San Francisco. Generalist builder with experience at Amazon Music, Lawrence Livermore National Laboratory, and founding Mano.">
+  <meta name="author" content="Kasey Nagle">
+  <meta property="og:title" content="Kasey Nagle | Software Engineer">
+  <meta property="og:description" content="Engineer. Builder. Designer. Based in San Francisco.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kcnagle.com">
+  <link rel="canonical" href="https://kcnagle.com">
+  <!-- Tailwind CDN - no SRI needed for dev/personal site; CDN is trusted -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"DM Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            surface: {
+              DEFAULT: '#141618',
+              50: '#1a1d20',
+              100: '#22262a',
+              200: '#2c3136',
+            },
+            cream: {
+              DEFAULT: '#e4e0db',
+              light: '#f0ece7',
+              muted: '#a9a49d',
+              dark: '#7a756e',
+            },
+            wine: {
+              DEFAULT: '#6b2d3e',
+              light: '#8a3d52',
+              dark: '#4a1f2b',
+            },
+            amber: {
+              DEFAULT: '#c4956a',
+              light: '#d4a97e',
+              muted: '#9a7555',
+            }
+          },
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+  <style>
+    body { background-color: #141618; }
+
+    .observe {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+    }
+    .observe.visible { opacity: 1; transform: translateY(0); }
+    .observe:nth-child(2) { transition-delay: 0.12s; }
+    .observe:nth-child(3) { transition-delay: 0.24s; }
+
+    /* Organic wave background like beauandbo.com but moody */
+    .wave-bg {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.045;
+    }
+
+    /* Subtle warm grain */
+    body::after {
+      content: '';
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.025;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    ::selection {
+      background: rgba(107, 45, 62, 0.4);
+      color: #f2ece3;
+    }
+
+    .divider {
+      width: 48px;
+      height: 2px;
+      background: linear-gradient(90deg, #6b2d3e, transparent);
+    }
+
+    .card-hover {
+      transition: all 0.4s ease;
+    }
+    .card-hover:hover {
+      border-color: rgba(107, 45, 62, 0.35);
+      box-shadow: 0 8px 40px rgba(107, 45, 62, 0.08);
+      transform: translateY(-2px);
+    }
+
+    .timeline-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: #6b2d3e;
+      box-shadow: 0 0 12px rgba(107, 45, 62, 0.3);
+    }
+
+    .hero-glow {
+      position: absolute;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(107, 45, 62, 0.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+<body class="bg-surface text-cream-muted font-sans antialiased">
+
+  <!-- Organic wave background -->
+  <svg class="wave-bg" viewBox="0 0 1440 900" preserveAspectRatio="none">
+    <path d="M0,300 C180,200 360,400 540,300 C720,200 900,350 1080,280 C1260,210 1350,320 1440,300 L1440,900 L0,900 Z" fill="#d4d0cb"/>
+    <path d="M0,500 C200,420 400,550 600,480 C800,410 1000,520 1200,460 C1300,430 1380,490 1440,470 L1440,900 L0,900 Z" fill="#b08d6e"/>
+    <path d="M0,650 C240,580 480,700 720,640 C960,580 1200,680 1440,620 L1440,900 L0,900 Z" fill="#5a2534"/>
+  </svg>
+
+  <div class="relative z-10">
+
+    <!-- Nav -->
+    <nav class="fixed top-0 w-full z-50 bg-surface/85 backdrop-blur-lg border-b border-cream/5">
+      <div class="max-w-4xl mx-auto px-6 py-5 flex justify-between items-center">
+        <a href="#" class="font-serif text-cream text-xl tracking-tight">KCN</a>
+        <div class="hidden sm:flex items-center gap-8 text-sm text-cream-dark">
+          <a href="#about" class="hover:text-cream transition-colors duration-300">About</a>
+          <a href="#projects" class="hover:text-cream transition-colors duration-300">Projects</a>
+          <a href="#experience" class="hover:text-cream transition-colors duration-300">Experience</a>
+          <a href="mailto:kasey@kcnagle.com" class="text-amber hover:text-amber-light transition-colors duration-300">Say hello</a>
+        </div>
+        <button id="menu-toggle" class="sm:hidden text-cream-dark hover:text-cream" aria-label="Toggle menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path id="menu-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+      <div id="mobile-menu" class="hidden sm:hidden border-t border-cream/5 bg-surface/95 backdrop-blur-lg">
+        <div class="px-6 py-5 flex flex-col gap-4 text-sm text-cream-dark">
+          <a href="#about" class="hover:text-cream transition-colors">About</a>
+          <a href="#projects" class="hover:text-cream transition-colors">Projects</a>
+          <a href="#experience" class="hover:text-cream transition-colors">Experience</a>
+          <a href="mailto:kasey@kcnagle.com" class="text-amber hover:text-amber-light transition-colors">Say hello</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="min-h-screen flex items-center justify-center px-6 pt-20 relative">
+      <div class="hero-glow top-1/4 -left-48"></div>
+      <div class="hero-glow bottom-1/4 -right-48"></div>
+      <div class="max-w-3xl w-full text-center">
+        <p class="text-amber font-sans text-sm tracking-[0.2em] uppercase mb-6" style="animation: fadeIn 0.8s ease-out">San Francisco, CA</p>
+        <h1 class="font-serif text-5xl sm:text-7xl font-medium text-cream leading-[1.1]" style="animation: fadeUp 0.6s ease-out">
+          Kasey C. Nagle
+        </h1>
+        <p class="text-xl sm:text-2xl text-cream-muted mt-5 font-light italic font-serif" style="animation: fadeUp 0.6s ease-out 0.15s both">
+          Engineer. Builder. Designer.
+        </p>
+        <div class="flex items-center justify-center gap-6 mt-10" style="animation: fadeUp 0.6s ease-out 0.3s both">
+          <a href="https://linkedin.com/in/kaseynagle" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2 text-sm text-cream-dark hover:text-cream transition-colors duration-300">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            LinkedIn
+          </a>
+          <span class="text-cream-dark/30">&#183;</span>
+          <a href="mailto:kasey@kcnagle.com"
+             class="inline-flex items-center gap-2 text-sm text-cream-dark hover:text-cream transition-colors duration-300">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
+            kasey@kcnagle.com
+          </a>
+        </div>
+        <div class="mt-20" style="animation: fadeUp 0.6s ease-out 0.5s both">
+          <a href="#about" class="text-cream-dark/30 hover:text-cream-dark transition-colors">
+            <svg class="w-5 h-5 mx-auto animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="py-28 px-6">
+      <div class="max-w-2xl mx-auto">
+        <div class="observe">
+          <p class="text-amber text-xs tracking-[0.25em] uppercase mb-3">About</p>
+          <h2 class="font-serif text-3xl sm:text-4xl text-cream font-medium">A little context</h2>
+          <div class="divider mt-4"></div>
+        </div>
+        <div class="mt-10 space-y-5 text-cream-muted leading-[1.8] observe">
+          <p>
+            I'm a generalist software engineer who cares about design as much as code. I've shipped features at
+            <span class="text-cream">Amazon Music</span>, built AI/ML systems at
+            <span class="text-cream">Lawrence Livermore National Laboratory</span>, the facility behind the first-ever fusion ignition, and founded
+            <span class="text-cream">Mano</span>, a platform connecting day laborers with work.
+          </p>
+          <p>
+            I bring a design-first approach to engineering. Whether it's a consumer app, an internal tool, or a machine learning pipeline, the best software starts with empathy for the people who use it. Based in San Francisco and looking for my next role, something where I can build products that matter.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="py-28 px-6">
+      <div class="max-w-3xl mx-auto">
+        <div class="observe">
+          <p class="text-amber text-xs tracking-[0.25em] uppercase mb-3">Projects</p>
+          <h2 class="font-serif text-3xl sm:text-4xl text-cream font-medium">Things I've built</h2>
+          <div class="divider mt-4"></div>
+        </div>
+        <div class="mt-14 space-y-5">
+
+          <!-- Mano -->
+          <a href="https://joinmano.com" target="_blank" rel="noopener noreferrer"
+             class="observe group block bg-surface-50 border border-cream/8 rounded-xl p-7 card-hover">
+            <div class="flex items-start justify-between">
+              <div>
+                <h3 class="font-serif text-xl text-cream group-hover:text-amber-light transition-colors duration-300">Mano</h3>
+                <p class="text-cream-dark text-sm mt-2 leading-relaxed max-w-md">A day labor marketplace connecting workers with jobs. Built and launched the full MVP solo, from user research to production.</p>
+              </div>
+              <svg class="w-4 h-4 text-cream-dark/30 group-hover:text-amber mt-1 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300 shrink-0 ml-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg>
+            </div>
+            <div class="flex flex-wrap gap-2 mt-5">
+              <span class="text-xs px-3 py-1 rounded-full border border-cream/8 text-cream-dark">React</span>
+              <span class="text-xs px-3 py-1 rounded-full border border-cream/8 text-cream-dark">TypeScript</span>
+              <span class="text-xs px-3 py-1 rounded-full border border-cream/8 text-cream-dark">Supabase</span>
+              <span class="text-xs px-3 py-1 rounded-full border border-cream/8 text-cream-dark">Cloudflare</span>
+            </div>
+          </a>
+
+          <!-- Beau & Bo -->
+          <a href="https://beauandbo.com" target="_blank" rel="noopener noreferrer"
+             class="observe group block bg-surface-50 border border-cream/8 rounded-xl p-7 card-hover">
+            <div class="flex items-start justify-between">
+              <div>
+                <h3 class="font-serif text-xl text-cream group-hover:text-amber-light transition-colors duration-300">Beau &amp; Bo</h3>
+                <p class="text-cream-dark text-sm mt-2 leading-relaxed max-w-md">Dog influencer brand and future product company. Content, community, and eventually commerce.</p>
+              </div>
+              <svg class="w-4 h-4 text-cream-dark/30 group-hover:text-amber mt-1 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300 shrink-0 ml-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg>
+            </div>
+            <div class="flex flex-wrap gap-2 mt-5">
+              <span class="text-xs px-3 py-1 rounded-full border border-cream/8 text-cream-dark">Hugo</span>
+              <span class="text-xs px-3 py-1 rounded-full border border-cream/8 text-cream-dark">Cloudflare Pages</span>
+            </div>
+          </a>
+
+          <!-- Interior Design -->
+          <a href="https://kcnagledesign.com" target="_blank" rel="noopener noreferrer"
+             class="observe group block bg-surface-50 border border-cream/8 rounded-xl p-7 card-hover">
+            <div class="flex items-start justify-between">
+              <div>
+                <h3 class="font-serif text-xl text-cream group-hover:text-amber-light transition-colors duration-300">Interior Design</h3>
+                <p class="text-cream-dark text-sm mt-2 leading-relaxed max-w-md">Design consulting portfolio. Residential interiors, space planning, and full project management.</p>
+              </div>
+              <svg class="w-4 h-4 text-cream-dark/30 group-hover:text-amber mt-1 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300 shrink-0 ml-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg>
+            </div>
+            <div class="flex flex-wrap gap-2 mt-5">
+              <span class="text-xs px-3 py-1 rounded-full border border-cream/8 text-cream-dark">React</span>
+              <span class="text-xs px-3 py-1 rounded-full border border-cream/8 text-cream-dark">Tailwind</span>
+              <span class="text-xs px-3 py-1 rounded-full border border-cream/8 text-cream-dark">Cloudflare Pages</span>
+            </div>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience" class="py-28 px-6">
+      <div class="max-w-2xl mx-auto">
+        <div class="observe">
+          <p class="text-amber text-xs tracking-[0.25em] uppercase mb-3">Experience</p>
+          <h2 class="font-serif text-3xl sm:text-4xl text-cream font-medium">Where I've been</h2>
+          <div class="divider mt-4"></div>
+        </div>
+        <div class="mt-14 space-y-12">
+
+          <div class="observe flex gap-6">
+            <div class="flex flex-col items-center pt-1.5 shrink-0">
+              <div class="timeline-dot"></div>
+              <div class="w-px flex-1 bg-gradient-to-b from-wine/40 to-transparent mt-2"></div>
+            </div>
+            <div>
+              <p class="text-xs text-amber tracking-wide">Dec 2025 – Present</p>
+              <h3 class="font-serif text-lg text-cream mt-1">Independent Design Consulting</h3>
+              <p class="text-cream-dark text-sm mt-2 leading-relaxed">Residential interior design consulting. Full remodels, furnishing, staging. Managing scope, budget, and vendors for multiple clients.</p>
+            </div>
+          </div>
+
+          <div class="observe flex gap-6">
+            <div class="flex flex-col items-center pt-1.5 shrink-0">
+              <div class="timeline-dot" style="opacity: 0.8;"></div>
+              <div class="w-px flex-1 bg-gradient-to-b from-wine/30 to-transparent mt-2"></div>
+            </div>
+            <div>
+              <p class="text-xs text-cream-dark tracking-wide">Jun 2025 – Nov 2025</p>
+              <h3 class="font-serif text-lg text-cream mt-1">Founder, Mano</h3>
+              <p class="text-cream-dark text-sm mt-2 leading-relaxed">Built a day labor marketplace solo, end to end. Worked within the community, pitched investors, and made the call to pause when a data-privacy risk emerged.</p>
+            </div>
+          </div>
+
+          <div class="observe flex gap-6">
+            <div class="flex flex-col items-center pt-1.5 shrink-0">
+              <div class="timeline-dot" style="opacity: 0.6;"></div>
+              <div class="w-px flex-1 bg-gradient-to-b from-wine/20 to-transparent mt-2"></div>
+            </div>
+            <div>
+              <p class="text-xs text-cream-dark tracking-wide">Dec 2021 – Apr 2025</p>
+              <h3 class="font-serif text-lg text-cream mt-1">Software Engineer, Amazon Music</h3>
+              <p class="text-cream-dark text-sm mt-2 leading-relaxed">Owned the wearables surface (Apple Watch, Ray-Ban Meta glasses). Shipped features across iOS and Android, optimized app launch performance, and ran production on-call.</p>
+            </div>
+          </div>
+
+          <div class="observe flex gap-6">
+            <div class="flex flex-col items-center pt-1.5 shrink-0">
+              <div class="timeline-dot" style="opacity: 0.4;"></div>
+            </div>
+            <div>
+              <p class="text-xs text-cream-dark tracking-wide">Jul 2020 – Dec 2021</p>
+              <h3 class="font-serif text-lg text-cream mt-1">Software Engineer, AI/ML, Lawrence Livermore / NIF</h3>
+              <p class="text-cream-dark text-sm mt-2 leading-relaxed">Applied machine learning to fusion experiments at the facility that achieved ignition. Built Python tooling for simulations on 100,000+ core supercomputers. Q-level clearance.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="py-28 px-6">
+      <div class="max-w-2xl mx-auto">
+        <div class="observe">
+          <p class="text-amber text-xs tracking-[0.25em] uppercase mb-3">Skills</p>
+          <h2 class="font-serif text-3xl sm:text-4xl text-cream font-medium">What I work with</h2>
+          <div class="divider mt-4"></div>
+        </div>
+        <div class="mt-10 observe">
+          <div class="flex flex-wrap gap-2.5">
+            <span class="px-4 py-2 rounded-full border border-cream/8 text-sm text-cream-muted hover:border-wine/40 hover:text-cream transition-all duration-300">Python</span>
+            <span class="px-4 py-2 rounded-full border border-cream/8 text-sm text-cream-muted hover:border-wine/40 hover:text-cream transition-all duration-300">TypeScript</span>
+            <span class="px-4 py-2 rounded-full border border-cream/8 text-sm text-cream-muted hover:border-wine/40 hover:text-cream transition-all duration-300">React</span>
+            <span class="px-4 py-2 rounded-full border border-cream/8 text-sm text-cream-muted hover:border-wine/40 hover:text-cream transition-all duration-300">Java</span>
+            <span class="px-4 py-2 rounded-full border border-cream/8 text-sm text-cream-muted hover:border-wine/40 hover:text-cream transition-all duration-300">C/C++</span>
+            <span class="px-4 py-2 rounded-full border border-cream/8 text-sm text-cream-muted hover:border-wine/40 hover:text-cream transition-all duration-300">SQL</span>
+            <span class="px-4 py-2 rounded-full border border-cream/8 text-sm text-cream-muted hover:border-wine/40 hover:text-cream transition-all duration-300">Machine Learning</span>
+            <span class="px-4 py-2 rounded-full border border-cream/8 text-sm text-cream-muted hover:border-wine/40 hover:text-cream transition-all duration-300">iOS &amp; Android</span>
+            <span class="px-4 py-2 rounded-full border border-cream/8 text-sm text-cream-muted hover:border-wine/40 hover:text-cream transition-all duration-300">Node.js</span>
+            <span class="px-4 py-2 rounded-full border border-cream/8 text-sm text-cream-muted hover:border-wine/40 hover:text-cream transition-all duration-300">Cloudflare</span>
+            <span class="px-4 py-2 rounded-full border border-cream/8 text-sm text-cream-muted hover:border-wine/40 hover:text-cream transition-all duration-300">Supabase</span>
+            <span class="px-4 py-2 rounded-full border border-cream/8 text-sm text-cream-muted hover:border-wine/40 hover:text-cream transition-all duration-300">Figma</span>
+            <span class="px-4 py-2 rounded-full border border-cream/8 text-sm text-cream-muted hover:border-wine/40 hover:text-cream transition-all duration-300">UX/UI Design</span>
+            <span class="px-4 py-2 rounded-full border border-cream/8 text-sm text-cream-muted hover:border-wine/40 hover:text-cream transition-all duration-300">HPC</span>
+            <span class="px-4 py-2 rounded-full border border-cream/8 text-sm text-cream-muted hover:border-wine/40 hover:text-cream transition-all duration-300">CI/CD</span>
+            <span class="px-4 py-2 rounded-full border border-cream/8 text-sm text-cream-muted hover:border-wine/40 hover:text-cream transition-all duration-300">Bilingual (EN/ES)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-cream/5 py-14 px-6">
+      <div class="max-w-2xl mx-auto text-center">
+        <p class="font-serif text-2xl text-cream mb-6">Let's talk</p>
+        <div class="flex items-center justify-center gap-5 text-sm text-cream-dark">
+          <a href="mailto:kasey@kcnagle.com" class="hover:text-cream transition-colors duration-300">kasey@kcnagle.com</a>
+          <span class="text-cream-dark/20">&#183;</span>
+          <a href="https://linkedin.com/in/kaseynagle" target="_blank" rel="noopener noreferrer" class="hover:text-cream transition-colors duration-300">LinkedIn</a>
+        </div>
+        <p class="text-xs text-cream-dark/40 mt-8">&copy; 2026 Kasey Nagle</p>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    // Scroll animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.observe').forEach(el => observer.observe(el));
+
+    // Mobile menu
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuIcon = document.getElementById('menu-icon');
+
+    menuToggle.addEventListener('click', () => {
+      const isOpen = !mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden');
+      menuIcon.setAttribute('d', isOpen
+        ? 'M4 6h16M4 12h16M4 18h16'
+        : 'M6 18L18 6M6 6l12 12'
+      );
+    });
+
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuIcon.setAttribute('d', 'M4 6h16M4 12h16M4 18h16');
+      });
+    });
+  </script>
+
+</body>
+</html>
