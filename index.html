@@ -1,12 +1,14 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kasey Nagle | Software Engineer</title>
-  <meta name="description" content="Kasey Nagle is a software engineer in San Francisco. Generalist builder with experience at Amazon Music, Lawrence Livermore National Laboratory, and founding Mano.">
-  <meta name="author" content="Kasey Nagle">
-  <meta property="og:title" content="Kasey Nagle | Software Engineer">
+  <title>Kasey C. Nagle </title>
+  <meta name="description"
+    content="Kasey Nagle is a software engineer in San Francisco. Generalist builder with experience at Amazon Music, Lawrence Livermore National Laboratory, and founding Mano.">
+  <meta name="author" content="Kasey C. Nagle">
+  <meta property="og:title" content="Kasey C. Nagle">
   <meta property="og:description" content="Engineer. Builder. Designer. Based in San Francisco.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://kcnagle.com">
@@ -67,24 +69,40 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap"
+    rel="stylesheet">
   <style>
-    body { background-color: #0a0e1a; }
+    body {
+      background-color: #0a0e1a;
+    }
 
     .observe {
       opacity: 0;
       transform: translateY(24px);
       transition: opacity 0.8s ease-out, transform 0.8s ease-out;
     }
-    .observe.visible { opacity: 1; transform: translateY(0); }
-    .observe:nth-child(2) { transition-delay: 0.14s; }
-    .observe:nth-child(3) { transition-delay: 0.28s; }
+
+    .observe.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .observe:nth-child(2) {
+      transition-delay: 0.14s;
+    }
+
+    .observe:nth-child(3) {
+      transition-delay: 0.28s;
+    }
 
     /* Layered gradient bg */
     .layer-bg {
       position: fixed;
-      top: 0; left: 0;
-      width: 100%; height: 100%;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
       z-index: 0;
       pointer-events: none;
     }
@@ -93,8 +111,10 @@
     body::after {
       content: '';
       position: fixed;
-      top: 0; left: 0;
-      width: 100%; height: 100%;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
       pointer-events: none;
       z-index: 1;
       opacity: 0.03;
@@ -117,16 +137,23 @@
       position: relative;
       overflow: hidden;
     }
+
     .card-hover::before {
       content: '';
       position: absolute;
-      top: 0; left: 0;
-      width: 100%; height: 100%;
-      background: linear-gradient(135deg, rgba(107,29,42,0.04), rgba(92,58,94,0.04));
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(107, 29, 42, 0.04), rgba(92, 58, 94, 0.04));
       opacity: 0;
       transition: opacity 0.4s ease;
     }
-    .card-hover:hover::before { opacity: 1; }
+
+    .card-hover:hover::before {
+      opacity: 1;
+    }
+
     .card-hover:hover {
       border-color: rgba(92, 58, 94, 0.35);
       box-shadow: 0 8px 48px rgba(92, 58, 94, 0.12), 0 2px 16px rgba(92, 58, 94, 0.08);
@@ -134,7 +161,8 @@
     }
 
     .timeline-dot {
-      width: 11px; height: 11px;
+      width: 11px;
+      height: 11px;
       border-radius: 50%;
       background: linear-gradient(135deg, #6b1d2a, #5c3a5e);
       box-shadow: 0 0 14px rgba(107, 29, 42, 0.35);
@@ -151,62 +179,101 @@
       position: relative;
       overflow: hidden;
     }
+
     .skill-pill::before {
       content: '';
       position: absolute;
       inset: 0;
-      background: linear-gradient(135deg, rgba(107,29,42,0.08), rgba(92,58,94,0.08));
+      background: linear-gradient(135deg, rgba(107, 29, 42, 0.08), rgba(92, 58, 94, 0.08));
       opacity: 0;
       transition: opacity 0.3s;
     }
-    .skill-pill:hover::before { opacity: 1; }
+
+    .skill-pill:hover::before {
+      opacity: 1;
+    }
 
     /* Decorative corner marks */
-    .corner-marks { position: relative; }
+    .corner-marks {
+      position: relative;
+    }
+
     .corner-marks::before,
     .corner-marks::after {
       content: '';
       position: absolute;
-      width: 24px; height: 24px;
+      width: 24px;
+      height: 24px;
       border-color: rgba(107, 29, 42, 0.2);
       pointer-events: none;
     }
+
     .corner-marks::before {
-      top: -1px; left: -1px;
+      top: -1px;
+      left: -1px;
       border-top: 1px solid;
       border-left: 1px solid;
     }
+
     .corner-marks::after {
-      bottom: -1px; right: -1px;
+      bottom: -1px;
+      right: -1px;
       border-bottom: 1px solid;
       border-right: 1px solid;
     }
 
     @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(24px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-    @keyframes float {
-      0%, 100% { transform: translate(0, 0); }
-      50% { transform: translate(10px, -10px); }
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
-    .section-accent { position: relative; }
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translate(0, 0);
+      }
+
+      50% {
+        transform: translate(10px, -10px);
+      }
+    }
+
+    .section-accent {
+      position: relative;
+    }
+
     .section-accent::before {
       content: '';
       position: absolute;
-      left: 0; top: 50%;
-      width: 3px; height: 40px;
+      left: 0;
+      top: 50%;
+      width: 3px;
+      height: 40px;
       transform: translateY(-50%);
       background: linear-gradient(to bottom, #6b1d2a, #5c3a5e);
       border-radius: 2px;
     }
   </style>
 </head>
+
 <body class="bg-surface text-cream-muted font-sans antialiased">
 
   <!-- Layered background -->
@@ -214,26 +281,26 @@
     <svg width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1440 900">
       <defs>
         <radialGradient id="g1" cx="20%" cy="30%" r="50%">
-          <stop offset="0%" stop-color="#1a2744" stop-opacity="0.6"/>
-          <stop offset="100%" stop-color="#0a0e1a" stop-opacity="0"/>
+          <stop offset="0%" stop-color="#1a2744" stop-opacity="0.6" />
+          <stop offset="100%" stop-color="#0a0e1a" stop-opacity="0" />
         </radialGradient>
         <radialGradient id="g2" cx="80%" cy="70%" r="45%">
-          <stop offset="0%" stop-color="#3d2640" stop-opacity="0.35"/>
-          <stop offset="100%" stop-color="#0a0e1a" stop-opacity="0"/>
+          <stop offset="0%" stop-color="#3d2640" stop-opacity="0.35" />
+          <stop offset="100%" stop-color="#0a0e1a" stop-opacity="0" />
         </radialGradient>
         <radialGradient id="g3" cx="60%" cy="20%" r="30%">
-          <stop offset="0%" stop-color="#4a1019" stop-opacity="0.2"/>
-          <stop offset="100%" stop-color="#0a0e1a" stop-opacity="0"/>
+          <stop offset="0%" stop-color="#4a1019" stop-opacity="0.2" />
+          <stop offset="100%" stop-color="#0a0e1a" stop-opacity="0" />
         </radialGradient>
         <radialGradient id="g4" cx="10%" cy="80%" r="35%">
-          <stop offset="0%" stop-color="#3a4632" stop-opacity="0.15"/>
-          <stop offset="100%" stop-color="#0a0e1a" stop-opacity="0"/>
+          <stop offset="0%" stop-color="#3a4632" stop-opacity="0.15" />
+          <stop offset="100%" stop-color="#0a0e1a" stop-opacity="0" />
         </radialGradient>
       </defs>
-      <rect width="100%" height="100%" fill="url(#g1)"/>
-      <rect width="100%" height="100%" fill="url(#g2)"/>
-      <rect width="100%" height="100%" fill="url(#g3)"/>
-      <rect width="100%" height="100%" fill="url(#g4)"/>
+      <rect width="100%" height="100%" fill="url(#g1)" />
+      <rect width="100%" height="100%" fill="url(#g2)" />
+      <rect width="100%" height="100%" fill="url(#g3)" />
+      <rect width="100%" height="100%" fill="url(#g4)" />
     </svg>
   </div>
 
@@ -247,11 +314,13 @@
           <a href="#about" class="hover:text-sage-light transition-colors duration-300">About</a>
           <a href="#projects" class="hover:text-sage-light transition-colors duration-300">Projects</a>
           <a href="#experience" class="hover:text-sage-light transition-colors duration-300">Experience</a>
-          <a href="mailto:kasey@kcnagle.com" class="text-taupe hover:text-taupe-light transition-colors duration-300">Say hello</a>
+          <a href="mailto:kasey@kcnagle.com"
+            class="text-taupe hover:text-taupe-light transition-colors duration-300">Say hello</a>
         </div>
         <button id="menu-toggle" class="sm:hidden text-cream-dark hover:text-cream" aria-label="Toggle menu">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path id="menu-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"/>
+            <path id="menu-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+              d="M4 6h16M4 12h16M4 18h16" />
           </svg>
         </button>
       </div>
@@ -268,9 +337,15 @@
     <!-- Hero -->
     <section class="min-h-screen flex items-center justify-center px-6 pt-20 relative overflow-hidden">
       <!-- Floating orbs -->
-      <div class="hero-glow w-[500px] h-[500px] top-[10%] -left-[10%]" style="background: radial-gradient(circle, rgba(107,29,42,0.1) 0%, transparent 65%); animation: float 20s ease-in-out infinite;"></div>
-      <div class="hero-glow w-[400px] h-[400px] top-[20%] right-[-5%]" style="background: radial-gradient(circle, rgba(92,58,94,0.08) 0%, transparent 65%); animation: float 25s ease-in-out infinite reverse;"></div>
-      <div class="hero-glow w-[300px] h-[300px] bottom-[15%] left-[20%]" style="background: radial-gradient(circle, rgba(107,124,94,0.06) 0%, transparent 65%); animation: float 18s ease-in-out infinite;"></div>
+      <div class="hero-glow w-[500px] h-[500px] top-[10%] -left-[10%]"
+        style="background: radial-gradient(circle, rgba(107,29,42,0.1) 0%, transparent 65%); animation: float 20s ease-in-out infinite;">
+      </div>
+      <div class="hero-glow w-[400px] h-[400px] top-[20%] right-[-5%]"
+        style="background: radial-gradient(circle, rgba(92,58,94,0.08) 0%, transparent 65%); animation: float 25s ease-in-out infinite reverse;">
+      </div>
+      <div class="hero-glow w-[300px] h-[300px] bottom-[15%] left-[20%]"
+        style="background: radial-gradient(circle, rgba(107,124,94,0.06) 0%, transparent 65%); animation: float 18s ease-in-out infinite;">
+      </div>
 
       <div class="max-w-3xl w-full text-center">
         <!-- Decorative top element -->
@@ -280,10 +355,12 @@
           <div class="w-12 h-px bg-gradient-to-r from-transparent via-plum to-transparent"></div>
         </div>
 
-        <h1 class="font-serif text-5xl sm:text-7xl font-medium text-cream leading-[1.1]" style="animation: fadeUp 0.6s ease-out">
+        <h1 class="font-serif text-5xl sm:text-7xl font-medium text-cream leading-[1.1]"
+          style="animation: fadeUp 0.6s ease-out">
           Kasey C. Nagle
         </h1>
-        <p class="text-xl sm:text-2xl text-taupe mt-5 font-light font-serif" style="animation: fadeUp 0.6s ease-out 0.15s both">
+        <p class="text-xl sm:text-2xl text-taupe mt-5 font-light font-serif"
+          style="animation: fadeUp 0.6s ease-out 0.15s both">
           Engineer. Builder. Designer.
         </p>
 
@@ -298,26 +375,37 @@
 
         <div class="flex items-center justify-center gap-6 mt-10" style="animation: fadeUp 0.6s ease-out 0.35s both">
           <a href="https://linkedin.com/in/kaseynagle" target="_blank" rel="noopener noreferrer"
-             class="inline-flex items-center gap-2 text-sm text-cream-dark hover:text-sage-light transition-colors duration-300">
-            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            class="inline-flex items-center gap-2 text-sm text-cream-dark hover:text-sage-light transition-colors duration-300">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+              <path
+                d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+            </svg>
             LinkedIn
           </a>
           <span class="text-cream-dark/20">&#183;</span>
           <a href="https://github.com/kcnagle" target="_blank" rel="noopener noreferrer"
-             class="inline-flex items-center gap-2 text-sm text-cream-dark hover:text-sage-light transition-colors duration-300">
-            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+            class="inline-flex items-center gap-2 text-sm text-cream-dark hover:text-sage-light transition-colors duration-300">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+              <path
+                d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z" />
+            </svg>
             GitHub
           </a>
           <span class="text-cream-dark/20">&#183;</span>
           <a href="mailto:kasey@kcnagle.com"
-             class="inline-flex items-center gap-2 text-sm text-cream-dark hover:text-sage-light transition-colors duration-300">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
+            class="inline-flex items-center gap-2 text-sm text-cream-dark hover:text-sage-light transition-colors duration-300">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+            </svg>
             kasey@kcnagle.com
           </a>
         </div>
         <div class="mt-20" style="animation: fadeUp 0.6s ease-out 0.5s both">
           <a href="#about" class="text-cream-dark/20 hover:text-plum-light transition-colors">
-            <svg class="w-5 h-5 mx-auto animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+            <svg class="w-5 h-5 mx-auto animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+            </svg>
           </a>
         </div>
       </div>
@@ -337,14 +425,19 @@
           <p>
             I'm a generalist software engineer who cares about design as much as code. I've shipped features at
             <span class="text-cream font-medium">Amazon Music</span>, built AI/ML systems at
-            <span class="text-cream font-medium">Lawrence Livermore National Laboratory</span> (the facility behind the first-ever fusion ignition), and founded
+            <span class="text-cream font-medium">Lawrence Livermore National Laboratory</span> (the facility behind the
+            first-ever fusion ignition), and founded
             <span class="text-cream font-medium">Mano</span>, a platform connecting day laborers with work.
           </p>
           <p>
-            I think the best products come from understanding how people actually use them. I don't just want to build things. I want to build things that feel obvious, that work without a tutorial, and that make someone's life a little easier. I bring that mindset to everything, whether it's engineering, design, or product strategy.
+            I think the best products come from understanding how people actually use them. I don't just want to build
+            things. I want to build things that feel obvious, that work without a tutorial, and that make someone's life
+            a little easier. I bring that mindset to everything, whether it's engineering, design, or product strategy.
           </p>
           <p>
-            I build with AI tooling daily. Based in San Francisco and currently available for consulting, freelance projects, and full-time roles. If you're building something and want a sharp eye on your product, design, or engineering, let's talk.
+            I build with AI tooling daily. Based in San Francisco and currently available for consulting, freelance
+            projects, and full-time roles. If you're building something and want a sharp eye on your product, design, or
+            engineering, let's talk.
           </p>
         </div>
       </div>
@@ -364,13 +457,20 @@
 
           <!-- Mano -->
           <a href="https://joinmano.com" target="_blank" rel="noopener noreferrer"
-             class="observe group block bg-surface-50/80 border border-cream/6 rounded-xl p-7 card-hover corner-marks">
+            class="observe group block bg-surface-50/80 border border-cream/6 rounded-xl p-7 card-hover corner-marks">
             <div class="flex items-start justify-between relative z-10">
               <div>
-                <h3 class="font-serif text-xl text-cream group-hover:text-plum-light transition-colors duration-300">Mano</h3>
-                <p class="text-cream-dark text-sm mt-2 leading-relaxed max-w-md">A day labor marketplace connecting workers with jobs. Built the full MVP solo after spending time in the community understanding what workers and employers actually needed.</p>
+                <h3 class="font-serif text-xl text-cream group-hover:text-plum-light transition-colors duration-300">
+                  Mano</h3>
+                <p class="text-cream-dark text-sm mt-2 leading-relaxed max-w-md">A day labor marketplace connecting
+                  workers with jobs. Built the full MVP solo after spending time in the community understanding what
+                  workers and employers actually needed.</p>
               </div>
-              <svg class="w-4 h-4 text-cream-dark/30 group-hover:text-plum-light mt-1 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300 shrink-0 ml-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg>
+              <svg
+                class="w-4 h-4 text-cream-dark/30 group-hover:text-plum-light mt-1 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300 shrink-0 ml-6"
+                fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                  d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" /></svg>
             </div>
             <div class="flex flex-wrap gap-2 mt-5 relative z-10">
               <span class="text-xs px-3 py-1 rounded-full border border-sage/25 text-sage-light">React</span>
@@ -382,13 +482,20 @@
 
           <!-- No-Spy -->
           <a href="https://no-spy.privatesuperintelligence.si/" target="_blank" rel="noopener noreferrer"
-             class="observe group block bg-surface-50/80 border border-cream/6 rounded-xl p-7 card-hover corner-marks">
+            class="observe group block bg-surface-50/80 border border-cream/6 rounded-xl p-7 card-hover corner-marks">
             <div class="flex items-start justify-between relative z-10">
               <div>
-                <h3 class="font-serif text-xl text-cream group-hover:text-plum-light transition-colors duration-300">No-Spy <span class="text-xs text-taupe font-sans font-normal ml-2">consulting</span></h3>
-                <p class="text-cream-dark text-sm mt-2 leading-relaxed max-w-md">UX and product design consulting for a Mac security tool that scores the trust of USB devices. Gave feedback on flows, copy, and the overall product experience.</p>
+                <h3 class="font-serif text-xl text-cream group-hover:text-plum-light transition-colors duration-300">
+                  No-Spy <span class="text-xs text-taupe font-sans font-normal ml-2">consulting</span></h3>
+                <p class="text-cream-dark text-sm mt-2 leading-relaxed max-w-md">UX and product design consulting for a
+                  Mac security tool that scores the trust of USB devices. Gave feedback on flows, copy, and the overall
+                  product experience.</p>
               </div>
-              <svg class="w-4 h-4 text-cream-dark/30 group-hover:text-plum-light mt-1 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300 shrink-0 ml-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg>
+              <svg
+                class="w-4 h-4 text-cream-dark/30 group-hover:text-plum-light mt-1 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300 shrink-0 ml-6"
+                fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                  d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" /></svg>
             </div>
             <div class="flex flex-wrap gap-2 mt-5 relative z-10">
               <span class="text-xs px-3 py-1 rounded-full border border-sage/25 text-sage-light">UX Design</span>
@@ -398,13 +505,19 @@
 
           <!-- Beau & Bo -->
           <a href="https://beauandbo.com" target="_blank" rel="noopener noreferrer"
-             class="observe group block bg-surface-50/80 border border-cream/6 rounded-xl p-7 card-hover corner-marks">
+            class="observe group block bg-surface-50/80 border border-cream/6 rounded-xl p-7 card-hover corner-marks">
             <div class="flex items-start justify-between relative z-10">
               <div>
-                <h3 class="font-serif text-xl text-cream group-hover:text-plum-light transition-colors duration-300">Beau &amp; Bo</h3>
-                <p class="text-cream-dark text-sm mt-2 leading-relaxed max-w-md">Dog influencer brand and future product company. Content, community, and eventually commerce.</p>
+                <h3 class="font-serif text-xl text-cream group-hover:text-plum-light transition-colors duration-300">
+                  Beau &amp; Bo</h3>
+                <p class="text-cream-dark text-sm mt-2 leading-relaxed max-w-md">Dog influencer brand and future product
+                  company. Content, community, and eventually commerce.</p>
               </div>
-              <svg class="w-4 h-4 text-cream-dark/30 group-hover:text-plum-light mt-1 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300 shrink-0 ml-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg>
+              <svg
+                class="w-4 h-4 text-cream-dark/30 group-hover:text-plum-light mt-1 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300 shrink-0 ml-6"
+                fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                  d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" /></svg>
             </div>
             <div class="flex flex-wrap gap-2 mt-5 relative z-10">
               <span class="text-xs px-3 py-1 rounded-full border border-sage/25 text-sage-light">Hugo</span>
@@ -414,13 +527,19 @@
 
           <!-- Interior Design -->
           <a href="https://kcnagledesign.com" target="_blank" rel="noopener noreferrer"
-             class="observe group block bg-surface-50/80 border border-cream/6 rounded-xl p-7 card-hover corner-marks">
+            class="observe group block bg-surface-50/80 border border-cream/6 rounded-xl p-7 card-hover corner-marks">
             <div class="flex items-start justify-between relative z-10">
               <div>
-                <h3 class="font-serif text-xl text-cream group-hover:text-plum-light transition-colors duration-300">Interior Design</h3>
-                <p class="text-cream-dark text-sm mt-2 leading-relaxed max-w-md">Design consulting portfolio. Residential interiors, space planning, and full project management.</p>
+                <h3 class="font-serif text-xl text-cream group-hover:text-plum-light transition-colors duration-300">
+                  Interior Design</h3>
+                <p class="text-cream-dark text-sm mt-2 leading-relaxed max-w-md">Design consulting portfolio.
+                  Residential interiors, space planning, and full project management.</p>
               </div>
-              <svg class="w-4 h-4 text-cream-dark/30 group-hover:text-plum-light mt-1 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300 shrink-0 ml-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg>
+              <svg
+                class="w-4 h-4 text-cream-dark/30 group-hover:text-plum-light mt-1 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300 shrink-0 ml-6"
+                fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                  d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" /></svg>
             </div>
             <div class="flex flex-wrap gap-2 mt-5 relative z-10">
               <span class="text-xs px-3 py-1 rounded-full border border-sage/25 text-sage-light">React</span>
@@ -451,9 +570,11 @@
               <div class="w-px flex-1 bg-gradient-to-b from-burgundy/40 via-plum/20 to-transparent mt-2"></div>
             </div>
             <div>
-              <p class="text-xs text-sage tracking-wide font-medium">Oct 2026 – Present</p>
+              <p class="text-xs text-sage tracking-wide font-medium">2026 – Present</p>
               <h3 class="font-serif text-lg text-cream mt-1">Freelance Design &amp; Engineering</h3>
-              <p class="text-cream-dark text-sm mt-2 leading-relaxed">Product consulting, UX feedback, and full builds for early-stage companies and founders. I work across software engineering, design, and creative direction to help people ship things they're proud of.</p>
+              <p class="text-cream-dark text-sm mt-2 leading-relaxed">Product consulting, UX feedback, and full builds
+                for early-stage companies and founders. I work across software engineering, design, and creative
+                direction to help people ship things they're proud of.</p>
             </div>
           </div>
 
@@ -465,7 +586,9 @@
             <div>
               <p class="text-xs text-taupe tracking-wide">Mar 2026 – Sep 2026</p>
               <h3 class="font-serif text-lg text-cream mt-1">Interior Design Consulting</h3>
-              <p class="text-cream-dark text-sm mt-2 leading-relaxed">Residential interior design consulting. Full remodels, furnishing, and staging. Managed scope, budget, and vendors across multiple client projects in San Francisco.</p>
+              <p class="text-cream-dark text-sm mt-2 leading-relaxed">Residential interior design consulting. Full
+                remodels, furnishing, and staging. Managed scope, budget, and vendors across multiple client projects in
+                San Francisco.</p>
             </div>
           </div>
 
@@ -477,7 +600,9 @@
             <div>
               <p class="text-xs text-taupe tracking-wide">Jun 2025 – Nov 2025</p>
               <h3 class="font-serif text-lg text-cream mt-1">Founder, Mano</h3>
-              <p class="text-cream-dark text-sm mt-2 leading-relaxed">Built a day labor marketplace solo, end to end. Worked within the community, pitched investors, and made the call to pause when a data-privacy risk emerged.</p>
+              <p class="text-cream-dark text-sm mt-2 leading-relaxed">Built a day labor marketplace solo, end to end.
+                Worked within the community, pitched investors, and made the call to pause when a data-privacy risk
+                emerged.</p>
             </div>
           </div>
 
@@ -489,7 +614,9 @@
             <div>
               <p class="text-xs text-taupe tracking-wide">Dec 2021 – Apr 2025</p>
               <h3 class="font-serif text-lg text-cream mt-1">Software Engineer, Amazon Music</h3>
-              <p class="text-cream-dark text-sm mt-2 leading-relaxed">Owned the wearables surface (Apple Watch, Ray-Ban Meta glasses). Shipped features across iOS and Android with a focus on how people actually listen on these devices. Optimized app launch performance and ran production on-call.</p>
+              <p class="text-cream-dark text-sm mt-2 leading-relaxed">Owned the wearables surface (Apple Watch, Ray-Ban
+                Meta glasses). Shipped features across iOS and Android with a focus on how people actually listen on
+                these devices. Optimized app launch performance and ran production on-call.</p>
             </div>
           </div>
 
@@ -500,7 +627,9 @@
             <div>
               <p class="text-xs text-taupe tracking-wide">Jul 2020 – Dec 2021</p>
               <h3 class="font-serif text-lg text-cream mt-1">Software Engineer, AI/ML, Lawrence Livermore / NIF</h3>
-              <p class="text-cream-dark text-sm mt-2 leading-relaxed">Applied machine learning to fusion experiments at the facility that achieved ignition. Built Python tooling for simulations on 100,000+ core supercomputers. Q-level clearance.</p>
+              <p class="text-cream-dark text-sm mt-2 leading-relaxed">Applied machine learning to fusion experiments at
+                the facility that achieved ignition. Built Python tooling for simulations on 100,000+ core
+                supercomputers. Q-level clearance.</p>
             </div>
           </div>
 
@@ -521,7 +650,9 @@
         <div class="mt-14 space-y-8">
 
           <div class="observe bg-surface-50/60 border border-cream/6 rounded-xl p-7">
-            <p class="text-cream-muted leading-[1.8] italic font-serif">"Kasey has a rare ability to look at a product and immediately see what's off. She gave us feedback on our UX and copy that completely changed how we present No-Spy. Sharp, thoughtful, and fast."</p>
+            <p class="text-cream-muted leading-[1.8] italic font-serif">"Kasey has a rare ability to look at a product
+              and immediately see what's off. She gave us feedback on our UX and copy that completely changed how we
+              present No-Spy. Sharp, thoughtful, and fast."</p>
             <div class="mt-5 flex items-center gap-3">
               <div class="w-1 h-8 rounded-full bg-gradient-to-b from-plum to-plum-muted"></div>
               <div>
@@ -532,7 +663,8 @@
           </div>
 
           <div class="observe bg-surface-50/60 border border-cream/6 rounded-xl p-7">
-            <p class="text-cream-muted leading-[1.8] italic font-serif">"Working with Kasey on our remodel was seamless. She managed every detail, kept us on budget, and the result was better than we imagined."</p>
+            <p class="text-cream-muted leading-[1.8] italic font-serif">"Working with Kasey on our remodel was seamless.
+              She managed every detail, kept us on budget, and the result was better than we imagined."</p>
             <div class="mt-5 flex items-center gap-3">
               <div class="w-1 h-8 rounded-full bg-gradient-to-b from-sage to-sage-muted"></div>
               <div>
@@ -558,24 +690,47 @@
         </div>
         <div class="mt-10 observe">
           <div class="flex flex-wrap gap-2.5">
-            <span class="skill-pill px-4 py-2 rounded-full border border-cream/8 text-sm text-cream-muted hover:border-burgundy/35 hover:text-cream transition-all duration-300">Python</span>
-            <span class="skill-pill px-4 py-2 rounded-full border border-cream/8 text-sm text-cream-muted hover:border-plum/35 hover:text-cream transition-all duration-300">TypeScript</span>
-            <span class="skill-pill px-4 py-2 rounded-full border border-cream/8 text-sm text-cream-muted hover:border-sage/35 hover:text-cream transition-all duration-300">React</span>
-            <span class="skill-pill px-4 py-2 rounded-full border border-cream/8 text-sm text-cream-muted hover:border-burgundy/35 hover:text-cream transition-all duration-300">Java</span>
-            <span class="skill-pill px-4 py-2 rounded-full border border-cream/8 text-sm text-cream-muted hover:border-plum/35 hover:text-cream transition-all duration-300">C/C++</span>
-            <span class="skill-pill px-4 py-2 rounded-full border border-cream/8 text-sm text-cream-muted hover:border-sage/35 hover:text-cream transition-all duration-300">SQL</span>
-            <span class="skill-pill px-4 py-2 rounded-full border border-cream/8 text-sm text-cream-muted hover:border-burgundy/35 hover:text-cream transition-all duration-300">Machine Learning</span>
-            <span class="skill-pill px-4 py-2 rounded-full border border-cream/8 text-sm text-cream-muted hover:border-plum/35 hover:text-cream transition-all duration-300">AI/LLM Tooling</span>
-            <span class="skill-pill px-4 py-2 rounded-full border border-cream/8 text-sm text-cream-muted hover:border-sage/35 hover:text-cream transition-all duration-300">iOS &amp; Android</span>
-            <span class="skill-pill px-4 py-2 rounded-full border border-cream/8 text-sm text-cream-muted hover:border-burgundy/35 hover:text-cream transition-all duration-300">Node.js</span>
-            <span class="skill-pill px-4 py-2 rounded-full border border-cream/8 text-sm text-cream-muted hover:border-plum/35 hover:text-cream transition-all duration-300">AWS</span>
-            <span class="skill-pill px-4 py-2 rounded-full border border-cream/8 text-sm text-cream-muted hover:border-sage/35 hover:text-cream transition-all duration-300">Cloudflare</span>
-            <span class="skill-pill px-4 py-2 rounded-full border border-cream/8 text-sm text-cream-muted hover:border-burgundy/35 hover:text-cream transition-all duration-300">Supabase</span>
-            <span class="skill-pill px-4 py-2 rounded-full border border-cream/8 text-sm text-cream-muted hover:border-plum/35 hover:text-cream transition-all duration-300">Figma</span>
-            <span class="skill-pill px-4 py-2 rounded-full border border-cream/8 text-sm text-cream-muted hover:border-sage/35 hover:text-cream transition-all duration-300">UX/UI Design</span>
-            <span class="skill-pill px-4 py-2 rounded-full border border-cream/8 text-sm text-cream-muted hover:border-burgundy/35 hover:text-cream transition-all duration-300">HPC</span>
-            <span class="skill-pill px-4 py-2 rounded-full border border-cream/8 text-sm text-cream-muted hover:border-plum/35 hover:text-cream transition-all duration-300">CI/CD</span>
-            <span class="skill-pill px-4 py-2 rounded-full border border-cream/8 text-sm text-cream-muted hover:border-sage/35 hover:text-cream transition-all duration-300">Bilingual (EN/ES)</span>
+            <span
+              class="skill-pill px-4 py-2 rounded-full border border-cream/8 text-sm text-cream-muted hover:border-burgundy/35 hover:text-cream transition-all duration-300">Python</span>
+            <span
+              class="skill-pill px-4 py-2 rounded-full border border-cream/8 text-sm text-cream-muted hover:border-plum/35 hover:text-cream transition-all duration-300">TypeScript</span>
+            <span
+              class="skill-pill px-4 py-2 rounded-full border border-cream/8 text-sm text-cream-muted hover:border-sage/35 hover:text-cream transition-all duration-300">React</span>
+            <span
+              class="skill-pill px-4 py-2 rounded-full border border-cream/8 text-sm text-cream-muted hover:border-burgundy/35 hover:text-cream transition-all duration-300">Java</span>
+            <span
+              class="skill-pill px-4 py-2 rounded-full border border-cream/8 text-sm text-cream-muted hover:border-plum/35 hover:text-cream transition-all duration-300">C/C++</span>
+            <span
+              class="skill-pill px-4 py-2 rounded-full border border-cream/8 text-sm text-cream-muted hover:border-sage/35 hover:text-cream transition-all duration-300">SQL</span>
+            <span
+              class="skill-pill px-4 py-2 rounded-full border border-cream/8 text-sm text-cream-muted hover:border-burgundy/35 hover:text-cream transition-all duration-300">Machine
+              Learning</span>
+            <span
+              class="skill-pill px-4 py-2 rounded-full border border-cream/8 text-sm text-cream-muted hover:border-plum/35 hover:text-cream transition-all duration-300">AI/LLM
+              Tooling</span>
+            <span
+              class="skill-pill px-4 py-2 rounded-full border border-cream/8 text-sm text-cream-muted hover:border-sage/35 hover:text-cream transition-all duration-300">iOS
+              &amp; Android</span>
+            <span
+              class="skill-pill px-4 py-2 rounded-full border border-cream/8 text-sm text-cream-muted hover:border-burgundy/35 hover:text-cream transition-all duration-300">Node.js</span>
+            <span
+              class="skill-pill px-4 py-2 rounded-full border border-cream/8 text-sm text-cream-muted hover:border-plum/35 hover:text-cream transition-all duration-300">AWS</span>
+            <span
+              class="skill-pill px-4 py-2 rounded-full border border-cream/8 text-sm text-cream-muted hover:border-sage/35 hover:text-cream transition-all duration-300">Cloudflare</span>
+            <span
+              class="skill-pill px-4 py-2 rounded-full border border-cream/8 text-sm text-cream-muted hover:border-burgundy/35 hover:text-cream transition-all duration-300">Supabase</span>
+            <span
+              class="skill-pill px-4 py-2 rounded-full border border-cream/8 text-sm text-cream-muted hover:border-plum/35 hover:text-cream transition-all duration-300">Figma</span>
+            <span
+              class="skill-pill px-4 py-2 rounded-full border border-cream/8 text-sm text-cream-muted hover:border-sage/35 hover:text-cream transition-all duration-300">UX/UI
+              Design</span>
+            <span
+              class="skill-pill px-4 py-2 rounded-full border border-cream/8 text-sm text-cream-muted hover:border-burgundy/35 hover:text-cream transition-all duration-300">HPC</span>
+            <span
+              class="skill-pill px-4 py-2 rounded-full border border-cream/8 text-sm text-cream-muted hover:border-plum/35 hover:text-cream transition-all duration-300">CI/CD</span>
+            <span
+              class="skill-pill px-4 py-2 rounded-full border border-cream/8 text-sm text-cream-muted hover:border-sage/35 hover:text-cream transition-all duration-300">Bilingual
+              (EN/ES)</span>
           </div>
         </div>
       </div>
@@ -588,11 +743,14 @@
         <p class="font-serif text-2xl text-cream mb-2">Let's talk</p>
         <p class="text-sm text-cream-dark/60 mb-8 italic font-serif">Good things start with a conversation.</p>
         <div class="flex items-center justify-center gap-5 text-sm text-cream-dark">
-          <a href="mailto:kasey@kcnagle.com" class="hover:text-sage-light transition-colors duration-300">kasey@kcnagle.com</a>
+          <a href="mailto:kasey@kcnagle.com"
+            class="hover:text-sage-light transition-colors duration-300">kasey@kcnagle.com</a>
           <span class="text-cream-dark/20">&#183;</span>
-          <a href="https://linkedin.com/in/kaseynagle" target="_blank" rel="noopener noreferrer" class="hover:text-sage-light transition-colors duration-300">LinkedIn</a>
+          <a href="https://linkedin.com/in/kaseynagle" target="_blank" rel="noopener noreferrer"
+            class="hover:text-sage-light transition-colors duration-300">LinkedIn</a>
           <span class="text-cream-dark/20">&#183;</span>
-          <a href="https://github.com/kcnagle" target="_blank" rel="noopener noreferrer" class="hover:text-sage-light transition-colors duration-300">GitHub</a>
+          <a href="https://github.com/kcnagle" target="_blank" rel="noopener noreferrer"
+            class="hover:text-sage-light transition-colors duration-300">GitHub</a>
         </div>
         <div class="flex items-center justify-center gap-3 mt-10">
           <div class="w-8 h-px bg-gradient-to-r from-transparent to-burgundy/30"></div>
@@ -638,4 +796,5 @@
   </script>
 
 </body>
+
 </html>
