@@ -23,26 +23,42 @@
           },
           colors: {
             surface: {
-              DEFAULT: '#141618',
-              50: '#1a1d20',
-              100: '#22262a',
-              200: '#2c3136',
+              DEFAULT: '#0a0e1a',
+              50: '#0f1424',
+              100: '#151b30',
+              200: '#1c243d',
             },
             cream: {
-              DEFAULT: '#e4e0db',
-              light: '#f0ece7',
-              muted: '#a9a49d',
-              dark: '#7a756e',
+              DEFAULT: '#e2ddd5',
+              light: '#ede9e3',
+              muted: '#a8a29e',
+              dark: '#78716c',
             },
-            wine: {
-              DEFAULT: '#6b2d3e',
-              light: '#8a3d52',
-              dark: '#4a1f2b',
+            burgundy: {
+              DEFAULT: '#6b1d2a',
+              light: '#8c2d3e',
+              dark: '#4a1019',
             },
-            amber: {
-              DEFAULT: '#c4956a',
-              light: '#d4a97e',
-              muted: '#9a7555',
+            sage: {
+              DEFAULT: '#6b7c5e',
+              light: '#8a9e78',
+              muted: '#4d5c42',
+              dark: '#3a4632',
+            },
+            taupe: {
+              DEFAULT: '#a09389',
+              light: '#bdb1a8',
+              muted: '#7a6f67',
+            },
+            plum: {
+              DEFAULT: '#5c3a5e',
+              light: '#7a4f7d',
+              muted: '#3d2640',
+            },
+            navy: {
+              DEFAULT: '#1a2744',
+              light: '#253760',
+              dark: '#0d1529',
             }
           },
         }
@@ -53,28 +69,27 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
   <style>
-    body { background-color: #141618; }
+    body { background-color: #0a0e1a; }
 
     .observe {
       opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+      transform: translateY(24px);
+      transition: opacity 0.8s ease-out, transform 0.8s ease-out;
     }
     .observe.visible { opacity: 1; transform: translateY(0); }
-    .observe:nth-child(2) { transition-delay: 0.12s; }
-    .observe:nth-child(3) { transition-delay: 0.24s; }
+    .observe:nth-child(2) { transition-delay: 0.14s; }
+    .observe:nth-child(3) { transition-delay: 0.28s; }
 
-    /* Organic wave background like beauandbo.com but moody */
-    .wave-bg {
+    /* Layered gradient bg */
+    .layer-bg {
       position: fixed;
       top: 0; left: 0;
       width: 100%; height: 100%;
       z-index: 0;
       pointer-events: none;
-      opacity: 0.045;
     }
 
-    /* Subtle warm grain */
+    /* Warm grain overlay */
     body::after {
       content: '';
       position: fixed;
@@ -82,75 +97,157 @@
       width: 100%; height: 100%;
       pointer-events: none;
       z-index: 1;
-      opacity: 0.025;
+      opacity: 0.03;
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
     ::selection {
-      background: rgba(107, 45, 62, 0.4);
-      color: #f2ece3;
+      background: rgba(107, 29, 42, 0.5);
+      color: #ede9e3;
     }
 
     .divider {
-      width: 48px;
+      width: 56px;
       height: 2px;
-      background: linear-gradient(90deg, #6b2d3e, transparent);
+      background: linear-gradient(90deg, #6b1d2a, #5c3a5e, transparent);
     }
 
     .card-hover {
       transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
     }
+    .card-hover::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: linear-gradient(135deg, rgba(107,29,42,0.04), rgba(92,58,94,0.04));
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+    .card-hover:hover::before { opacity: 1; }
     .card-hover:hover {
-      border-color: rgba(107, 45, 62, 0.35);
-      box-shadow: 0 8px 40px rgba(107, 45, 62, 0.08);
+      border-color: rgba(92, 58, 94, 0.35);
+      box-shadow: 0 8px 48px rgba(92, 58, 94, 0.12), 0 2px 16px rgba(92, 58, 94, 0.08);
       transform: translateY(-2px);
     }
 
     .timeline-dot {
-      width: 10px; height: 10px;
+      width: 11px; height: 11px;
       border-radius: 50%;
-      background: #6b2d3e;
-      box-shadow: 0 0 12px rgba(107, 45, 62, 0.3);
+      background: linear-gradient(135deg, #6b1d2a, #5c3a5e);
+      box-shadow: 0 0 14px rgba(107, 29, 42, 0.35);
     }
 
     .hero-glow {
       position: absolute;
-      width: 500px; height: 500px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(107, 45, 62, 0.07) 0%, transparent 70%);
       pointer-events: none;
+      filter: blur(1px);
+    }
+
+    .skill-pill {
+      position: relative;
+      overflow: hidden;
+    }
+    .skill-pill::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(107,29,42,0.08), rgba(92,58,94,0.08));
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .skill-pill:hover::before { opacity: 1; }
+
+    /* Decorative corner marks */
+    .corner-marks { position: relative; }
+    .corner-marks::before,
+    .corner-marks::after {
+      content: '';
+      position: absolute;
+      width: 24px; height: 24px;
+      border-color: rgba(107, 29, 42, 0.2);
+      pointer-events: none;
+    }
+    .corner-marks::before {
+      top: -1px; left: -1px;
+      border-top: 1px solid;
+      border-left: 1px solid;
+    }
+    .corner-marks::after {
+      bottom: -1px; right: -1px;
+      border-bottom: 1px solid;
+      border-right: 1px solid;
     }
 
     @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(20px); }
+      from { opacity: 0; transform: translateY(24px); }
       to { opacity: 1; transform: translateY(0); }
     }
     @keyframes fadeIn {
       from { opacity: 0; }
       to { opacity: 1; }
     }
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(10px, -10px); }
+    }
+
+    .section-accent { position: relative; }
+    .section-accent::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 50%;
+      width: 3px; height: 40px;
+      transform: translateY(-50%);
+      background: linear-gradient(to bottom, #6b1d2a, #5c3a5e);
+      border-radius: 2px;
+    }
   </style>
 </head>
 <body class="bg-surface text-cream-muted font-sans antialiased">
 
-  <!-- Organic wave background -->
-  <svg class="wave-bg" viewBox="0 0 1440 900" preserveAspectRatio="none">
-    <path d="M0,300 C180,200 360,400 540,300 C720,200 900,350 1080,280 C1260,210 1350,320 1440,300 L1440,900 L0,900 Z" fill="#d4d0cb"/>
-    <path d="M0,500 C200,420 400,550 600,480 C800,410 1000,520 1200,460 C1300,430 1380,490 1440,470 L1440,900 L0,900 Z" fill="#b08d6e"/>
-    <path d="M0,650 C240,580 480,700 720,640 C960,580 1200,680 1440,620 L1440,900 L0,900 Z" fill="#5a2534"/>
-  </svg>
+  <!-- Layered background -->
+  <div class="layer-bg">
+    <svg width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1440 900">
+      <defs>
+        <radialGradient id="g1" cx="20%" cy="30%" r="50%">
+          <stop offset="0%" stop-color="#1a2744" stop-opacity="0.6"/>
+          <stop offset="100%" stop-color="#0a0e1a" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="g2" cx="80%" cy="70%" r="45%">
+          <stop offset="0%" stop-color="#3d2640" stop-opacity="0.35"/>
+          <stop offset="100%" stop-color="#0a0e1a" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="g3" cx="60%" cy="20%" r="30%">
+          <stop offset="0%" stop-color="#4a1019" stop-opacity="0.2"/>
+          <stop offset="100%" stop-color="#0a0e1a" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="g4" cx="10%" cy="80%" r="35%">
+          <stop offset="0%" stop-color="#3a4632" stop-opacity="0.15"/>
+          <stop offset="100%" stop-color="#0a0e1a" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#g1)"/>
+      <rect width="100%" height="100%" fill="url(#g2)"/>
+      <rect width="100%" height="100%" fill="url(#g3)"/>
+      <rect width="100%" height="100%" fill="url(#g4)"/>
+    </svg>
+  </div>
 
   <div class="relative z-10">
 
     <!-- Nav -->
-    <nav class="fixed top-0 w-full z-50 bg-surface/85 backdrop-blur-lg border-b border-cream/5">
-      <div class="max-w-4xl mx-auto px-6 py-5 flex justify-between items-center">
+    <nav class="fixed top-0 w-full z-50 bg-surface/85 backdrop-blur-xl border-b border-cream/5">
+      <div class="max-w-5xl mx-auto px-6 py-5 flex justify-between items-center">
         <a href="#" class="font-serif text-cream text-xl tracking-tight">KCN</a>
         <div class="hidden sm:flex items-center gap-8 text-sm text-cream-dark">
-          <a href="#about" class="hover:text-cream transition-colors duration-300">About</a>
-          <a href="#projects" class="hover:text-cream transition-colors duration-300">Projects</a>
-          <a href="#experience" class="hover:text-cream transition-colors duration-300">Experience</a>
-          <a href="mailto:kasey@kcnagle.com" class="text-amber hover:text-amber-light transition-colors duration-300">Say hello</a>
+          <a href="#about" class="hover:text-sage-light transition-colors duration-300">About</a>
+          <a href="#projects" class="hover:text-sage-light transition-colors duration-300">Projects</a>
+          <a href="#experience" class="hover:text-sage-light transition-colors duration-300">Experience</a>
+          <a href="mailto:kasey@kcnagle.com" class="text-taupe hover:text-taupe-light transition-colors duration-300">Say hello</a>
         </div>
         <button id="menu-toggle" class="sm:hidden text-cream-dark hover:text-cream" aria-label="Toggle menu">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -158,43 +255,68 @@
           </svg>
         </button>
       </div>
-      <div id="mobile-menu" class="hidden sm:hidden border-t border-cream/5 bg-surface/95 backdrop-blur-lg">
+      <div id="mobile-menu" class="hidden sm:hidden border-t border-cream/5 bg-surface/95 backdrop-blur-xl">
         <div class="px-6 py-5 flex flex-col gap-4 text-sm text-cream-dark">
           <a href="#about" class="hover:text-cream transition-colors">About</a>
           <a href="#projects" class="hover:text-cream transition-colors">Projects</a>
           <a href="#experience" class="hover:text-cream transition-colors">Experience</a>
-          <a href="mailto:kasey@kcnagle.com" class="text-amber hover:text-amber-light transition-colors">Say hello</a>
+          <a href="mailto:kasey@kcnagle.com" class="text-taupe hover:text-taupe-light transition-colors">Say hello</a>
         </div>
       </div>
     </nav>
 
     <!-- Hero -->
-    <section class="min-h-screen flex items-center justify-center px-6 pt-20 relative">
-      <div class="hero-glow top-1/4 -left-48"></div>
-      <div class="hero-glow bottom-1/4 -right-48"></div>
+    <section class="min-h-screen flex items-center justify-center px-6 pt-20 relative overflow-hidden">
+      <!-- Floating orbs -->
+      <div class="hero-glow w-[500px] h-[500px] top-[10%] -left-[10%]" style="background: radial-gradient(circle, rgba(107,29,42,0.1) 0%, transparent 65%); animation: float 20s ease-in-out infinite;"></div>
+      <div class="hero-glow w-[400px] h-[400px] top-[20%] right-[-5%]" style="background: radial-gradient(circle, rgba(92,58,94,0.08) 0%, transparent 65%); animation: float 25s ease-in-out infinite reverse;"></div>
+      <div class="hero-glow w-[300px] h-[300px] bottom-[15%] left-[20%]" style="background: radial-gradient(circle, rgba(107,124,94,0.06) 0%, transparent 65%); animation: float 18s ease-in-out infinite;"></div>
+
       <div class="max-w-3xl w-full text-center">
-        <p class="text-amber font-sans text-sm tracking-[0.2em] uppercase mb-6" style="animation: fadeIn 0.8s ease-out">San Francisco, CA</p>
+        <!-- Decorative top element -->
+        <div class="flex items-center justify-center gap-4 mb-8" style="animation: fadeIn 0.8s ease-out">
+          <div class="w-12 h-px bg-gradient-to-r from-transparent via-burgundy to-transparent"></div>
+          <span class="text-sage text-xs tracking-[0.3em] uppercase font-medium">San Francisco, CA</span>
+          <div class="w-12 h-px bg-gradient-to-r from-transparent via-plum to-transparent"></div>
+        </div>
+
         <h1 class="font-serif text-5xl sm:text-7xl font-medium text-cream leading-[1.1]" style="animation: fadeUp 0.6s ease-out">
           Kasey C. Nagle
         </h1>
-        <p class="text-xl sm:text-2xl text-cream-muted mt-5 font-light italic font-serif" style="animation: fadeUp 0.6s ease-out 0.15s both">
+        <p class="text-xl sm:text-2xl text-taupe mt-5 font-light italic font-serif" style="animation: fadeUp 0.6s ease-out 0.15s both">
           Engineer. Builder. Designer.
         </p>
-        <div class="flex items-center justify-center gap-6 mt-10" style="animation: fadeUp 0.6s ease-out 0.3s both">
+
+        <!-- Decorative separator -->
+        <div class="flex items-center justify-center gap-3 mt-8" style="animation: fadeUp 0.6s ease-out 0.25s both">
+          <div class="w-16 h-px bg-gradient-to-r from-transparent to-burgundy/40"></div>
+          <div class="w-1.5 h-1.5 rounded-full bg-burgundy/60"></div>
+          <div class="w-1.5 h-1.5 rounded-full bg-plum/50"></div>
+          <div class="w-1.5 h-1.5 rounded-full bg-sage/40"></div>
+          <div class="w-16 h-px bg-gradient-to-l from-transparent to-plum/40"></div>
+        </div>
+
+        <div class="flex items-center justify-center gap-6 mt-10" style="animation: fadeUp 0.6s ease-out 0.35s both">
           <a href="https://linkedin.com/in/kaseynagle" target="_blank" rel="noopener noreferrer"
-             class="inline-flex items-center gap-2 text-sm text-cream-dark hover:text-cream transition-colors duration-300">
+             class="inline-flex items-center gap-2 text-sm text-cream-dark hover:text-sage-light transition-colors duration-300">
             <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
             LinkedIn
           </a>
-          <span class="text-cream-dark/30">&#183;</span>
+          <span class="text-cream-dark/20">&#183;</span>
+          <a href="https://github.com/kcnagle" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2 text-sm text-cream-dark hover:text-sage-light transition-colors duration-300">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+            GitHub
+          </a>
+          <span class="text-cream-dark/20">&#183;</span>
           <a href="mailto:kasey@kcnagle.com"
-             class="inline-flex items-center gap-2 text-sm text-cream-dark hover:text-cream transition-colors duration-300">
+             class="inline-flex items-center gap-2 text-sm text-cream-dark hover:text-sage-light transition-colors duration-300">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
             kasey@kcnagle.com
           </a>
         </div>
         <div class="mt-20" style="animation: fadeUp 0.6s ease-out 0.5s both">
-          <a href="#about" class="text-cream-dark/30 hover:text-cream-dark transition-colors">
+          <a href="#about" class="text-cream-dark/20 hover:text-plum-light transition-colors">
             <svg class="w-5 h-5 mx-auto animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
           </a>
         </div>
@@ -205,19 +327,21 @@
     <section id="about" class="py-28 px-6">
       <div class="max-w-2xl mx-auto">
         <div class="observe">
-          <p class="text-amber text-xs tracking-[0.25em] uppercase mb-3">About</p>
-          <h2 class="font-serif text-3xl sm:text-4xl text-cream font-medium">A little context</h2>
-          <div class="divider mt-4"></div>
+          <div class="section-accent pl-6">
+            <p class="text-sage text-xs tracking-[0.25em] uppercase mb-3 font-medium">About</p>
+            <h2 class="font-serif text-3xl sm:text-4xl text-cream font-medium">A little context</h2>
+          </div>
+          <div class="divider mt-5 ml-6"></div>
         </div>
-        <div class="mt-10 space-y-5 text-cream-muted leading-[1.8] observe">
+        <div class="mt-12 space-y-5 text-cream-muted leading-[1.85] observe pl-6">
           <p>
             I'm a generalist software engineer who cares about design as much as code. I've shipped features at
-            <span class="text-cream">Amazon Music</span>, built AI/ML systems at
-            <span class="text-cream">Lawrence Livermore National Laboratory</span>, the facility behind the first-ever fusion ignition, and founded
-            <span class="text-cream">Mano</span>, a platform connecting day laborers with work.
+            <span class="text-cream font-medium">Amazon Music</span>, built AI/ML systems at
+            <span class="text-cream font-medium">Lawrence Livermore National Laboratory</span>, the facility behind the first-ever fusion ignition, and founded
+            <span class="text-cream font-medium">Mano</span>, a platform connecting day laborers with work.
           </p>
           <p>
-            I bring a design-first approach to engineering. Whether it's a consumer app, an internal tool, or a machine learning pipeline, the best software starts with empathy for the people who use it. Based in San Francisco and looking for my next role, something where I can build products that matter.
+            I bring a design-first approach to engineering. Whether it's a consumer app, an internal tool, or a machine learning pipeline, the best software starts with empathy for the people who use it. Based in San Francisco and looking for my next role&thinsp;—&thinsp;something where I can build products that matter.
           </p>
         </div>
       </div>
@@ -227,60 +351,62 @@
     <section id="projects" class="py-28 px-6">
       <div class="max-w-3xl mx-auto">
         <div class="observe">
-          <p class="text-amber text-xs tracking-[0.25em] uppercase mb-3">Projects</p>
-          <h2 class="font-serif text-3xl sm:text-4xl text-cream font-medium">Things I've built</h2>
-          <div class="divider mt-4"></div>
+          <div class="section-accent pl-6">
+            <p class="text-sage text-xs tracking-[0.25em] uppercase mb-3 font-medium">Projects</p>
+            <h2 class="font-serif text-3xl sm:text-4xl text-cream font-medium">Things I've built</h2>
+          </div>
+          <div class="divider mt-5 ml-6"></div>
         </div>
         <div class="mt-14 space-y-5">
 
           <!-- Mano -->
           <a href="https://joinmano.com" target="_blank" rel="noopener noreferrer"
-             class="observe group block bg-surface-50 border border-cream/8 rounded-xl p-7 card-hover">
-            <div class="flex items-start justify-between">
+             class="observe group block bg-surface-50/80 border border-cream/6 rounded-xl p-7 card-hover corner-marks">
+            <div class="flex items-start justify-between relative z-10">
               <div>
-                <h3 class="font-serif text-xl text-cream group-hover:text-amber-light transition-colors duration-300">Mano</h3>
+                <h3 class="font-serif text-xl text-cream group-hover:text-plum-light transition-colors duration-300">Mano</h3>
                 <p class="text-cream-dark text-sm mt-2 leading-relaxed max-w-md">A day labor marketplace connecting workers with jobs. Built and launched the full MVP solo, from user research to production.</p>
               </div>
-              <svg class="w-4 h-4 text-cream-dark/30 group-hover:text-amber mt-1 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300 shrink-0 ml-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg>
+              <svg class="w-4 h-4 text-cream-dark/30 group-hover:text-plum-light mt-1 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300 shrink-0 ml-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg>
             </div>
-            <div class="flex flex-wrap gap-2 mt-5">
-              <span class="text-xs px-3 py-1 rounded-full border border-cream/8 text-cream-dark">React</span>
-              <span class="text-xs px-3 py-1 rounded-full border border-cream/8 text-cream-dark">TypeScript</span>
-              <span class="text-xs px-3 py-1 rounded-full border border-cream/8 text-cream-dark">Supabase</span>
-              <span class="text-xs px-3 py-1 rounded-full border border-cream/8 text-cream-dark">Cloudflare</span>
+            <div class="flex flex-wrap gap-2 mt-5 relative z-10">
+              <span class="text-xs px-3 py-1 rounded-full border border-sage/25 text-sage-light">React</span>
+              <span class="text-xs px-3 py-1 rounded-full border border-sage/25 text-sage-light">TypeScript</span>
+              <span class="text-xs px-3 py-1 rounded-full border border-sage/25 text-sage-light">Supabase</span>
+              <span class="text-xs px-3 py-1 rounded-full border border-sage/25 text-sage-light">Cloudflare</span>
             </div>
           </a>
 
           <!-- Beau & Bo -->
           <a href="https://beauandbo.com" target="_blank" rel="noopener noreferrer"
-             class="observe group block bg-surface-50 border border-cream/8 rounded-xl p-7 card-hover">
-            <div class="flex items-start justify-between">
+             class="observe group block bg-surface-50/80 border border-cream/6 rounded-xl p-7 card-hover corner-marks">
+            <div class="flex items-start justify-between relative z-10">
               <div>
-                <h3 class="font-serif text-xl text-cream group-hover:text-amber-light transition-colors duration-300">Beau &amp; Bo</h3>
+                <h3 class="font-serif text-xl text-cream group-hover:text-plum-light transition-colors duration-300">Beau &amp; Bo</h3>
                 <p class="text-cream-dark text-sm mt-2 leading-relaxed max-w-md">Dog influencer brand and future product company. Content, community, and eventually commerce.</p>
               </div>
-              <svg class="w-4 h-4 text-cream-dark/30 group-hover:text-amber mt-1 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300 shrink-0 ml-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg>
+              <svg class="w-4 h-4 text-cream-dark/30 group-hover:text-plum-light mt-1 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300 shrink-0 ml-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg>
             </div>
-            <div class="flex flex-wrap gap-2 mt-5">
-              <span class="text-xs px-3 py-1 rounded-full border border-cream/8 text-cream-dark">Hugo</span>
-              <span class="text-xs px-3 py-1 rounded-full border border-cream/8 text-cream-dark">Cloudflare Pages</span>
+            <div class="flex flex-wrap gap-2 mt-5 relative z-10">
+              <span class="text-xs px-3 py-1 rounded-full border border-sage/25 text-sage-light">Hugo</span>
+              <span class="text-xs px-3 py-1 rounded-full border border-sage/25 text-sage-light">Cloudflare Pages</span>
             </div>
           </a>
 
           <!-- Interior Design -->
           <a href="https://kcnagledesign.com" target="_blank" rel="noopener noreferrer"
-             class="observe group block bg-surface-50 border border-cream/8 rounded-xl p-7 card-hover">
-            <div class="flex items-start justify-between">
+             class="observe group block bg-surface-50/80 border border-cream/6 rounded-xl p-7 card-hover corner-marks">
+            <div class="flex items-start justify-between relative z-10">
               <div>
-                <h3 class="font-serif text-xl text-cream group-hover:text-amber-light transition-colors duration-300">Interior Design</h3>
+                <h3 class="font-serif text-xl text-cream group-hover:text-plum-light transition-colors duration-300">Interior Design</h3>
                 <p class="text-cream-dark text-sm mt-2 leading-relaxed max-w-md">Design consulting portfolio. Residential interiors, space planning, and full project management.</p>
               </div>
-              <svg class="w-4 h-4 text-cream-dark/30 group-hover:text-amber mt-1 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300 shrink-0 ml-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg>
+              <svg class="w-4 h-4 text-cream-dark/30 group-hover:text-plum-light mt-1 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300 shrink-0 ml-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg>
             </div>
-            <div class="flex flex-wrap gap-2 mt-5">
-              <span class="text-xs px-3 py-1 rounded-full border border-cream/8 text-cream-dark">React</span>
-              <span class="text-xs px-3 py-1 rounded-full border border-cream/8 text-cream-dark">Tailwind</span>
-              <span class="text-xs px-3 py-1 rounded-full border border-cream/8 text-cream-dark">Cloudflare Pages</span>
+            <div class="flex flex-wrap gap-2 mt-5 relative z-10">
+              <span class="text-xs px-3 py-1 rounded-full border border-sage/25 text-sage-light">React</span>
+              <span class="text-xs px-3 py-1 rounded-full border border-sage/25 text-sage-light">Tailwind</span>
+              <span class="text-xs px-3 py-1 rounded-full border border-sage/25 text-sage-light">Cloudflare Pages</span>
             </div>
           </a>
 
@@ -292,19 +418,21 @@
     <section id="experience" class="py-28 px-6">
       <div class="max-w-2xl mx-auto">
         <div class="observe">
-          <p class="text-amber text-xs tracking-[0.25em] uppercase mb-3">Experience</p>
-          <h2 class="font-serif text-3xl sm:text-4xl text-cream font-medium">Where I've been</h2>
-          <div class="divider mt-4"></div>
+          <div class="section-accent pl-6">
+            <p class="text-sage text-xs tracking-[0.25em] uppercase mb-3 font-medium">Experience</p>
+            <h2 class="font-serif text-3xl sm:text-4xl text-cream font-medium">Where I've been</h2>
+          </div>
+          <div class="divider mt-5 ml-6"></div>
         </div>
         <div class="mt-14 space-y-12">
 
           <div class="observe flex gap-6">
             <div class="flex flex-col items-center pt-1.5 shrink-0">
               <div class="timeline-dot"></div>
-              <div class="w-px flex-1 bg-gradient-to-b from-wine/40 to-transparent mt-2"></div>
+              <div class="w-px flex-1 bg-gradient-to-b from-burgundy/40 via-plum/20 to-transparent mt-2"></div>
             </div>
             <div>
-              <p class="text-xs text-amber tracking-wide">Dec 2025 – Present</p>
+              <p class="text-xs text-sage tracking-wide font-medium">Dec 2025 – Present</p>
               <h3 class="font-serif text-lg text-cream mt-1">Independent Design Consulting</h3>
               <p class="text-cream-dark text-sm mt-2 leading-relaxed">Residential interior design consulting. Full remodels, furnishing, staging. Managing scope, budget, and vendors for multiple clients.</p>
             </div>
@@ -313,10 +441,10 @@
           <div class="observe flex gap-6">
             <div class="flex flex-col items-center pt-1.5 shrink-0">
               <div class="timeline-dot" style="opacity: 0.8;"></div>
-              <div class="w-px flex-1 bg-gradient-to-b from-wine/30 to-transparent mt-2"></div>
+              <div class="w-px flex-1 bg-gradient-to-b from-plum/30 to-transparent mt-2"></div>
             </div>
             <div>
-              <p class="text-xs text-cream-dark tracking-wide">Jun 2025 – Nov 2025</p>
+              <p class="text-xs text-taupe tracking-wide">Jun 2025 – Nov 2025</p>
               <h3 class="font-serif text-lg text-cream mt-1">Founder, Mano</h3>
               <p class="text-cream-dark text-sm mt-2 leading-relaxed">Built a day labor marketplace solo, end to end. Worked within the community, pitched investors, and made the call to pause when a data-privacy risk emerged.</p>
             </div>
@@ -325,10 +453,10 @@
           <div class="observe flex gap-6">
             <div class="flex flex-col items-center pt-1.5 shrink-0">
               <div class="timeline-dot" style="opacity: 0.6;"></div>
-              <div class="w-px flex-1 bg-gradient-to-b from-wine/20 to-transparent mt-2"></div>
+              <div class="w-px flex-1 bg-gradient-to-b from-plum/20 to-transparent mt-2"></div>
             </div>
             <div>
-              <p class="text-xs text-cream-dark tracking-wide">Dec 2021 – Apr 2025</p>
+              <p class="text-xs text-taupe tracking-wide">Dec 2021 – Apr 2025</p>
               <h3 class="font-serif text-lg text-cream mt-1">Software Engineer, Amazon Music</h3>
               <p class="text-cream-dark text-sm mt-2 leading-relaxed">Owned the wearables surface (Apple Watch, Ray-Ban Meta glasses). Shipped features across iOS and Android, optimized app launch performance, and ran production on-call.</p>
             </div>
@@ -339,7 +467,7 @@
               <div class="timeline-dot" style="opacity: 0.4;"></div>
             </div>
             <div>
-              <p class="text-xs text-cream-dark tracking-wide">Jul 2020 – Dec 2021</p>
+              <p class="text-xs text-taupe tracking-wide">Jul 2020 – Dec 2021</p>
               <h3 class="font-serif text-lg text-cream mt-1">Software Engineer, AI/ML, Lawrence Livermore / NIF</h3>
               <p class="text-cream-dark text-sm mt-2 leading-relaxed">Applied machine learning to fusion experiments at the facility that achieved ignition. Built Python tooling for simulations on 100,000+ core supercomputers. Q-level clearance.</p>
             </div>
@@ -353,43 +481,54 @@
     <section class="py-28 px-6">
       <div class="max-w-2xl mx-auto">
         <div class="observe">
-          <p class="text-amber text-xs tracking-[0.25em] uppercase mb-3">Skills</p>
-          <h2 class="font-serif text-3xl sm:text-4xl text-cream font-medium">What I work with</h2>
-          <div class="divider mt-4"></div>
+          <div class="section-accent pl-6">
+            <p class="text-sage text-xs tracking-[0.25em] uppercase mb-3 font-medium">Skills</p>
+            <h2 class="font-serif text-3xl sm:text-4xl text-cream font-medium">What I work with</h2>
+          </div>
+          <div class="divider mt-5 ml-6"></div>
         </div>
         <div class="mt-10 observe">
           <div class="flex flex-wrap gap-2.5">
-            <span class="px-4 py-2 rounded-full border border-cream/8 text-sm text-cream-muted hover:border-wine/40 hover:text-cream transition-all duration-300">Python</span>
-            <span class="px-4 py-2 rounded-full border border-cream/8 text-sm text-cream-muted hover:border-wine/40 hover:text-cream transition-all duration-300">TypeScript</span>
-            <span class="px-4 py-2 rounded-full border border-cream/8 text-sm text-cream-muted hover:border-wine/40 hover:text-cream transition-all duration-300">React</span>
-            <span class="px-4 py-2 rounded-full border border-cream/8 text-sm text-cream-muted hover:border-wine/40 hover:text-cream transition-all duration-300">Java</span>
-            <span class="px-4 py-2 rounded-full border border-cream/8 text-sm text-cream-muted hover:border-wine/40 hover:text-cream transition-all duration-300">C/C++</span>
-            <span class="px-4 py-2 rounded-full border border-cream/8 text-sm text-cream-muted hover:border-wine/40 hover:text-cream transition-all duration-300">SQL</span>
-            <span class="px-4 py-2 rounded-full border border-cream/8 text-sm text-cream-muted hover:border-wine/40 hover:text-cream transition-all duration-300">Machine Learning</span>
-            <span class="px-4 py-2 rounded-full border border-cream/8 text-sm text-cream-muted hover:border-wine/40 hover:text-cream transition-all duration-300">iOS &amp; Android</span>
-            <span class="px-4 py-2 rounded-full border border-cream/8 text-sm text-cream-muted hover:border-wine/40 hover:text-cream transition-all duration-300">Node.js</span>
-            <span class="px-4 py-2 rounded-full border border-cream/8 text-sm text-cream-muted hover:border-wine/40 hover:text-cream transition-all duration-300">Cloudflare</span>
-            <span class="px-4 py-2 rounded-full border border-cream/8 text-sm text-cream-muted hover:border-wine/40 hover:text-cream transition-all duration-300">Supabase</span>
-            <span class="px-4 py-2 rounded-full border border-cream/8 text-sm text-cream-muted hover:border-wine/40 hover:text-cream transition-all duration-300">Figma</span>
-            <span class="px-4 py-2 rounded-full border border-cream/8 text-sm text-cream-muted hover:border-wine/40 hover:text-cream transition-all duration-300">UX/UI Design</span>
-            <span class="px-4 py-2 rounded-full border border-cream/8 text-sm text-cream-muted hover:border-wine/40 hover:text-cream transition-all duration-300">HPC</span>
-            <span class="px-4 py-2 rounded-full border border-cream/8 text-sm text-cream-muted hover:border-wine/40 hover:text-cream transition-all duration-300">CI/CD</span>
-            <span class="px-4 py-2 rounded-full border border-cream/8 text-sm text-cream-muted hover:border-wine/40 hover:text-cream transition-all duration-300">Bilingual (EN/ES)</span>
+            <span class="skill-pill px-4 py-2 rounded-full border border-cream/8 text-sm text-cream-muted hover:border-burgundy/35 hover:text-cream transition-all duration-300">Python</span>
+            <span class="skill-pill px-4 py-2 rounded-full border border-cream/8 text-sm text-cream-muted hover:border-plum/35 hover:text-cream transition-all duration-300">TypeScript</span>
+            <span class="skill-pill px-4 py-2 rounded-full border border-cream/8 text-sm text-cream-muted hover:border-sage/35 hover:text-cream transition-all duration-300">React</span>
+            <span class="skill-pill px-4 py-2 rounded-full border border-cream/8 text-sm text-cream-muted hover:border-burgundy/35 hover:text-cream transition-all duration-300">Java</span>
+            <span class="skill-pill px-4 py-2 rounded-full border border-cream/8 text-sm text-cream-muted hover:border-plum/35 hover:text-cream transition-all duration-300">C/C++</span>
+            <span class="skill-pill px-4 py-2 rounded-full border border-cream/8 text-sm text-cream-muted hover:border-sage/35 hover:text-cream transition-all duration-300">SQL</span>
+            <span class="skill-pill px-4 py-2 rounded-full border border-cream/8 text-sm text-cream-muted hover:border-burgundy/35 hover:text-cream transition-all duration-300">Machine Learning</span>
+            <span class="skill-pill px-4 py-2 rounded-full border border-cream/8 text-sm text-cream-muted hover:border-plum/35 hover:text-cream transition-all duration-300">iOS &amp; Android</span>
+            <span class="skill-pill px-4 py-2 rounded-full border border-cream/8 text-sm text-cream-muted hover:border-sage/35 hover:text-cream transition-all duration-300">Node.js</span>
+            <span class="skill-pill px-4 py-2 rounded-full border border-cream/8 text-sm text-cream-muted hover:border-burgundy/35 hover:text-cream transition-all duration-300">Cloudflare</span>
+            <span class="skill-pill px-4 py-2 rounded-full border border-cream/8 text-sm text-cream-muted hover:border-plum/35 hover:text-cream transition-all duration-300">Supabase</span>
+            <span class="skill-pill px-4 py-2 rounded-full border border-cream/8 text-sm text-cream-muted hover:border-sage/35 hover:text-cream transition-all duration-300">Figma</span>
+            <span class="skill-pill px-4 py-2 rounded-full border border-cream/8 text-sm text-cream-muted hover:border-burgundy/35 hover:text-cream transition-all duration-300">UX/UI Design</span>
+            <span class="skill-pill px-4 py-2 rounded-full border border-cream/8 text-sm text-cream-muted hover:border-plum/35 hover:text-cream transition-all duration-300">HPC</span>
+            <span class="skill-pill px-4 py-2 rounded-full border border-cream/8 text-sm text-cream-muted hover:border-sage/35 hover:text-cream transition-all duration-300">CI/CD</span>
+            <span class="skill-pill px-4 py-2 rounded-full border border-cream/8 text-sm text-cream-muted hover:border-burgundy/35 hover:text-cream transition-all duration-300">Bilingual (EN/ES)</span>
           </div>
         </div>
       </div>
     </section>
 
     <!-- Footer -->
-    <footer class="border-t border-cream/5 py-14 px-6">
-      <div class="max-w-2xl mx-auto text-center">
-        <p class="font-serif text-2xl text-cream mb-6">Let's talk</p>
+    <footer class="border-t border-cream/5 py-16 px-6 relative">
+      <div class="absolute inset-0 bg-gradient-to-t from-navy-dark/50 to-transparent pointer-events: none;"></div>
+      <div class="max-w-2xl mx-auto text-center relative z-10">
+        <p class="font-serif text-2xl text-cream mb-2">Let's talk</p>
+        <p class="text-sm text-cream-dark/60 mb-8 italic font-serif">Good things start with a conversation.</p>
         <div class="flex items-center justify-center gap-5 text-sm text-cream-dark">
-          <a href="mailto:kasey@kcnagle.com" class="hover:text-cream transition-colors duration-300">kasey@kcnagle.com</a>
+          <a href="mailto:kasey@kcnagle.com" class="hover:text-sage-light transition-colors duration-300">kasey@kcnagle.com</a>
           <span class="text-cream-dark/20">&#183;</span>
-          <a href="https://linkedin.com/in/kaseynagle" target="_blank" rel="noopener noreferrer" class="hover:text-cream transition-colors duration-300">LinkedIn</a>
+          <a href="https://linkedin.com/in/kaseynagle" target="_blank" rel="noopener noreferrer" class="hover:text-sage-light transition-colors duration-300">LinkedIn</a>
+          <span class="text-cream-dark/20">&#183;</span>
+          <a href="https://github.com/kcnagle" target="_blank" rel="noopener noreferrer" class="hover:text-sage-light transition-colors duration-300">GitHub</a>
         </div>
-        <p class="text-xs text-cream-dark/40 mt-8">&copy; 2026 Kasey Nagle</p>
+        <div class="flex items-center justify-center gap-3 mt-10">
+          <div class="w-8 h-px bg-gradient-to-r from-transparent to-burgundy/30"></div>
+          <div class="w-1 h-1 rounded-full bg-plum/40"></div>
+          <div class="w-8 h-px bg-gradient-to-l from-transparent to-plum/30"></div>
+        </div>
+        <p class="text-xs text-cream-dark/30 mt-6">&copy; 2026 Kasey Nagle</p>
       </div>
     </footer>
 
